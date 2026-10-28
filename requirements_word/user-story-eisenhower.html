@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>user-story-eisenhower</title>
+<style>
+    body { font-family: Calibri, sans-serif; font-size: 11pt; line-height: 1.5; }
+    h1 { font-size: 16pt; color: #2E74B5; border-bottom: 2px solid #2E74B5; padding-bottom: 5px; }
+    h2 { font-size: 14pt; color: #2E74B5; }
+    h3 { font-size: 12pt; color: #2E74B5; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #2E74B5; color: white; font-weight: bold; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    pre { background-color: #f5f5f5; padding: 10px; font-family: 'Courier New', monospace; font-size: 9pt; border-radius: 5px; }
+    code { background-color: #f5f5f5; padding: 2px 5px; border-radius: 3px; font-family: 'Courier New', monospace; }
+    ul { margin: 5px 0; }
+    li { margin: 3px 0; }
+</style>
+</head>
+<body><h1>US-017: Приоритизация по матрице Эйзенхауэра</h1><p>**ID:** US-017</p><p>**Epic:** EPIC-002</p><p>**Приоритет:** Should Have</p><p>**Story Points:** 8</p><p>**Story:**</p><p>> Как пользователь, я хочу распределять задачи по матрице Эйзенхауэра (Срочность × Важность), чтобы понимать, какие задачи нужно сделать сейчас, какие запланировать, а какие делегировать или удалить.</p><p>---</p><h2>Матрица категорий</h2><p>| Квадрант | Название | Срочность | Важность | Цвет |</p><p>|----------|----------|-----------|----------|------|</p><p>| **Q1** | Сделай первым (Do First) | Высокая | Высокая | 🟥 Красный |</p><p>| **Q2** | Назначь план (Schedule) | Низкая | Высокая | 🟦 Синий |</p><p>| **Q3** | Поручить (Delegate) | Высокая | Низкая | 🟨 Оранжевый |</p><p>| **Q4** | Удалить/Отложить (Eliminate) | Низкая | Низкая | ⬜ Серый |</p><p>---</p><h2>Acceptance Criteria (BDD)</h2><h3>AC-017.1: Создание задачи с выбором квадранта</h3><pre>Сценарий: Выбор квадранта при создании
+Given я на экране создания задачи (CreateTaskScreen)
+AND я заполняю поле "Название"
+When я тапаю по блоку "Матрица Эйзенхауэра"
+Then отображается визуальный 2x2 селектор с четырьмя опциями
+AND я могу выбрать одну из четырёх опций (Q1-Q4)
+AND выбранный квадрант подсвечивается</pre><pre>
+### AC-017.2: Сохранение и отображение квадранта</pre><pre>Сценарий: Отображение приоритета в списке
+Given у меня есть задача с квадрантом Q1 (Сделай первым)
+When я открываю MainScreen
+Then рядом с названием задачи отображается цветной бейдж
+AND бейдж имеет цвет квадранта (красный для Q1)
+AND бейдж содержит текст "Сделай первым"</pre><pre>
+### AC-017.3: Редактирование приоритета</pre><pre>Сценарий: Перенос задачи в другой квадрант
+Given у меня задача в Q1
+When я открываю задачу на редактирование
+AND меняю квадрант на Q2 (Назначь план)
+AND сохраняю
+Then статус задачи обновлён
+AND в списке задача перемещается в раздел "Назначь план" (или сохраняет позицию, но меняет метку)</pre><pre>
+### AC-017.4: Фильтрация по квадрантам (бонус)</pre><pre>Сценарий: Быстрый доступ к срочным задачам
+Given у меня много задач разных квадрантов
+When я нажимаю на фильтр Q1
+Then отображаются только задачи "Сделай первым"</pre><pre></pre></body></html>

@@ -1,0 +1,95 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Task, CreateTaskDto, UpdateTaskDto, Quadrant, Category, Priority } from '../types/task';
+
+const STORAGE_KEY = '@todo_tasks';
+
+// ========== CRUD операции ==========
+
+/** Получить все задачи */
+export const getTasks = async (): Promise<Task[]> => {
+  try {
+    const data = await AsyncStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch (error) {
+    console.error('Ошибка при получении задач:', error);
+    return [];
+  }
+};
+
+/** Создать новую задачу */
+export const createTask = async (taskDto: CreateTaskDto): Promise<Task> => {
+  // Автоматически маппим priority в quadrant
+  const quadrantMap: Record<Priority, Quadrant> = {
+    high: 'q1',
+    medium: 'q2',
+    low: 'q4',
+  };
+
+  const task: Task = {
+    id: Date.now().toString(),
+    title: taskDto.title,
+    description: taskDto.description,
+    completed: false,
+    category: taskDto.category,
+    priority: taskDto.priority,
+    quadrant: taskDto.quadrant || quadrantMap[taskDto.priority],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  const existingTasks = await getTasks();
+  const updatedTasks = [task, ...existingTasks];
+
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
+  return task;
+};
+
+/** Обновить задачу */
+export const updateTask = async (
+  id: string,
+  updates: UpdateTaskDto
+): Promise<Task | null> => {
+  const tasks = await getTasks();
+  const index = tasks.findIndex((t) => t.id === id);
+
+  if (index === -1) return null;
+
+  tasks[index] = {
+    ...tasks[index],
+    ...updates,
+    updatedAt: new Date().toISOString(),
+  };
+
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  return tasks[index];
+};
+
+/** Удалить задачу */
+export const deleteTask = async (id: string): Promise<boolean> => {
+  const tasks = await getTasks();
+  const filtered = tasks.filter((t) => t.id !== id);
+
+  if (filtered.length === tasks.length) return false;
+
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+  return true;
+};
+
+/** Переключить статус задачи */
+export const toggleTaskCompletion = async (id: string): Promise<Task | null> => {
+  const tasks = await getTasks();
+  const task = tasks.find((t) => t.id === id);
+
+  if (!task) return null;
+
+  task.completed = !task.completed;
+  task.updatedAt = new Date().toISOString();
+
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  return task;
+};
+
+/** Очистить все задачи */
+export const clearAllTasks = async (): Promise<void> => {
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+};

@@ -1,0 +1,80 @@
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="375" height="812" fill="#F5F5F5"/>
+
+  <!-- Status Bar Simulation -->
+  <rect width="375" height="24" fill="#F5F5F5"/>
+  <text x="20" y="16" font-family="Arial" font-size="12" fill="#000000">12:00</text>
+
+  <!-- Header -->
+  <text x="20" y="60" font-family="Arial" font-weight="bold" font-size="24" fill="#333333">Мои задачи</text>
+  
+  <!-- Badge Row -->
+  <!-- Badge 1: Все -->
+  <rect x="20" y="80" width="60" height="24" rx="12" fill="#E3F2FD"/>
+  <text x="50" y="96" text-anchor="middle" font-family="Arial" font-size="12" fill="#2196F3">Все</text>
+  
+  <!-- Badge 2: Активные -->
+  <rect x="88" y="80" width="80" height="24" rx="12" fill="#E3F2FD"/>
+  <text x="128" y="96" text-anchor="middle" font-family="Arial" font-size="12" fill="#2196F3">Активные</text>
+
+  <!-- Badge 3: Выполнено -->
+  <rect x="176" y="80" width="80" height="24" rx="12" fill="#E3F2FD"/>
+  <text x="216" y="96" text-anchor="middle" font-family="Arial" font-size="12" fill="#2196F3">Выполнено</text>
+
+  <!-- Search Bar -->
+  <rect x="20" y="120" width="335" height="48" rx="8" fill="#FFFFFF"/>
+  <text x="44" y="149" font-family="Arial" font-size="16" fill="#999999">Поиск задач...</text>
+  <!-- Search Icon -->
+  <circle cx="38" cy="144" r="6" stroke="#999999" stroke-width="2" fill="none"/>
+  <path d="M42 148L46 152" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Filter Chips -->
+  <rect x="20" y="185" width="100" height="32" rx="16" fill="#E0E0E0"/>
+  <text x="70" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">Все</text>
+  
+  <rect x="130" y="185" width="120" height="32" rx="16" fill="#2196F3"/>
+  <text x="190" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#FFFFFF">Активные</text>
+
+  <rect x="260" y="185" width="95" height="32" rx="16" fill="#E0E0E0"/>
+  <text x="307" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#333333">Выполненные</text>
+
+  <!-- Quadrant Chips -->
+  <!-- Q1: Красный -->
+  <rect x="20" y="230" width="150" height="24" rx="4" fill="#D32F2F20"/>
+  <rect x="20" y="230" width="4" height="24" fill="#D32F2F"/>
+  <text x="32" y="246" font-family="Arial" font-size="12" font-weight="bold" fill="#D32F2F">🔥 Сделай первым</text>
+
+  <!-- Q2: Синий -->
+  <rect x="180" y="230" width="150" height="24" rx="4" fill="#1976D220"/>
+  <rect x="180" y="230" width="4" height="24" fill="#1976D2"/>
+  <text x="192" y="246" font-family="Arial" font-size="12" font-weight="bold" fill="#1976D2">📅 Назначь план</text>
+
+  <!-- Task Item Example (Active) -->
+  <rect x="20" y="270" width="335" height="100" rx="12" fill="#FFFFFF"/>
+  <!-- Shadow simulation -->
+  <rect x="20" y="272" width="335" height="98" rx="12" fill="#000000" fill-opacity="0.05"/>
+  
+  <!-- Checkbox -->
+  <circle cx="50" cy="320" r="12" stroke="#D32F2F" stroke-width="2" fill="none"/>
+  
+  <!-- Task Content -->
+  <text x="75" y="310" font-family="Arial" font-weight="bold" font-size="16" fill="#333333">Подготовить презентацию</text>
+  <text x="75" y="330" font-family="Arial" font-size="14" fill="#666666">Для совещания завтра в 10:00</text>
+  
+  <!-- Priority Badge inside Card -->
+  <rect x="75" y="345" width="90" height="22" rx="11" fill="#F44336" fill-opacity="0.1"/>
+  <text x="120" y="360" text-anchor="middle" font-family="Arial" font-size="11" fill="#F44336">🔴 Высокий</text>
+
+  <!-- Edit/Delete Icons -->
+  <!-- Pencil -->
+  <path d="M310 290L312 292L306 298L304 296L310 290Z" fill="#555555"/>
+  <!-- Trash -->
+  <path d="M320 290H330M324 290V285H328V290M326 285V295" stroke="#F44336" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- FAB (Floating Action Button) -->
+  <circle cx="320" cy="750" r="24" fill="#2196F3"/>
+  <!-- Plus Icon -->
+  <path d="M316 750H324" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M320 746V754" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

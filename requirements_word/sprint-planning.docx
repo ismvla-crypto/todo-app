@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>sprint-planning</title>
+<style>
+    body { font-family: Calibri, sans-serif; font-size: 11pt; line-height: 1.5; }
+    h1 { font-size: 16pt; color: #2E74B5; border-bottom: 2px solid #2E74B5; padding-bottom: 5px; }
+    h2 { font-size: 14pt; color: #2E74B5; }
+    h3 { font-size: 12pt; color: #2E74B5; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #2E74B5; color: white; font-weight: bold; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    pre { background-color: #f5f5f5; padding: 10px; font-family: 'Courier New', monospace; font-size: 9pt; border-radius: 5px; }
+    code { background-color: #f5f5f5; padding: 2px 5px; border-radius: 3px; font-family: 'Courier New', monospace; }
+    ul { margin: 5px 0; }
+    li { margin: 3px 0; }
+</style>
+</head>
+<body><h1>Sprint Planning: Game Session</h1><p>**Sprint 1: «Первый запуск»**</p><p>**Дата:** 2026-10-20</p><p>**Время:** 2 часа</p><p>**Участники:** Dev (you), PO (you), SM (you)</p><p>---</p><h2>Част 1: Что будем делать? (Product Discussion)</h2><h3>Product Goal для Sprint 1:</h3><p>> Пользователь может открыть приложение, увидеть пустой список и создать первую задачу</p><h3>Какие User Stories подходят?</h3><p>| Story | Приоритет (MoSCoW) | Points | Почему подходит для Sprint 1? |</p><p>|-------|-------------------|--------|------------------------------|</p><p>| US-001: Создание задачи | Must Have | 5 | 🔴 Базовая функция без неё приложение бесполезно |</p><p>| US-002: Просмотр списка | Must Have | 3 | 🔴 Пользователь должен видеть результат |</p><p>| US-003: Обновление статуса | Must Have | 2 | 🟡 Желательно, но можно в Sprint 2 (просто чекбокс) |</p><p>| US-004: Удаление | Must Have | 3 | 🟡 Можно в Sprint 2 (сначала создать → потом удалять) |</p><p>| US-005: Редактирование | Should Have | 5 | 🟢 Нет, требует больше времени |</p><p>| US-006: Фильтрация | Must Have | 3 | 🟢 Нет, после базового CRUD |</p><p>**Решение:**</p><ul><li>**В спринт:** US-001, US-002 (итого 8 точек).Trim()</li><li>**В следующий спринт:** US-003, US-004, US-005, US-006.Trim()</li></ul><p>---</p><h2>Част 2: Сколько можем сделать? (Capacity Check)</h2><h3>Доступная capacity:</h3><ul><li>**1 разработчик** × **10 дней** × **6 часов/день** = **60 часов**.Trim()</li><li>Вычитаем (30% на баги/ревью): 60 × 0.7 = **42 часа**.Trim()</li></ul><h3>Оценка задач по US-001 (Создание задачи):</h3><p>| Task | Оценка (часы) | Зависит от | Notes |</p><p>|------|--------------|-----------|-------|</p><p>| Настроить Expo + TS | 2 | — | Базовый setup |</p><p>| Создать типы (task.ts) | 1 | — | Простые интерфейсы |</p><p>| Создать TaskForm | 4 | types | Форма + валидация |</p><p>| Создать CreateTaskScreen | 2 | TaskForm | Экран + навигация |</p><p>| Реализовать storage.createTask() | 3 | — | CRUD CRUD |</p><p>| TaskContext (state management) | 3 | storage | useReducer pattern |</p><p>| Тесты для storage | 2 | — | Jest mocks |</p><p>| Тесты для formatters | 2 | — | Утилиты |</p><p>| **Итого US-001** | **19 часов** | | |</p><h3>Оценка задач по US-002 (Просмотр списка):</h3><p>| Task | Оценка (часы) | Зависит от | Notes |</p><p>|------|--------------|-----------|-------|</p><p>| Создать TaskItem | 3 | types, storage | Карточка + чекбокс |</p><p>| Создать EmptyState | 2 | — | Заглушка |</p><p>| Создать MainScreen | 4 | TaskItem, storage, Context | FlatList + search + filter |</p><p>| TaskContext.loadTasks() | 1 | storage | Интеграция |</p><p>| Тесты для MainScreen | 3 | — | RTL тесты |</p><p>| **Итого US-002** | **13 часов** | | |</p><h3>Planning Poker:</h3><p>| Story | Мой прогноз | Итого | Capacity | Fits? |</p><p>|-------|------------|-------|----------|-------|</p><p>| US-001 | 19h | 19h | 42h | ✅ |</p><p>| US-002 | 13h | 32h | 42h | ✅ |</p><p>| US-003 | 8h | 40h | 42h | ⚠️ (рискованно) |</p><p>| US-004 | +8h | 48h | 42h | ❌ (не влезает) |</p><p>**Решение:** US-001 + US-002 = 32 часа (76% capacity) — комфортно</p><p>US-003 можно взять как buffer (8h → 40h total, 95%)</p><p>---</p><h2>Част 3: Как будем делать? (Technical Planning)</h2><h3>Архитектурные решения:</h3><p>| Решение | Вариананты | Выбрано | Обоснование |</p><p>|---------|-----------|---------|-------------|</p><p>| State management | Redux / Context / Zustand | **Context + useReducer** | Просто для MVP, нет boilerplate |</p><p>| Хранилище | SQLite / AsyncStorage / Realm | **AsyncStorage** | Встроено в Expo, не требует setup |</p><p>| UI-фреймворк | Материал / кастомный / NativeBase | **React Native Paper** | Material Design out-of-the-box |</p><p>| Навигация | React Navigation / Expo Router | **React Navigation v6** | Стабильный, много туториалов |</p><p>| Тесты | Jest / Vitest / Detox | **Jest + RTL** | Стандарт для Expo |</p><h3>Технический стек (утверждён):</h3><pre>Expo 51 + React Native 0.74
+TypeScript (strict mode)
+React Native Paper 5.x
+React Navigation 6.x
+AsyncStorage
+Jest + React Native Testing Library</pre><pre>
+---
+
+## Част 4: Commitment (Обязательство)
+
+### Sprint Backlog (утверждённый):
+
+| # | Task | Story | Hours | Dependencies |
+|---|------|-------|-------|-------------|
+| 1 | Настроить Expo + TypeScript | Infra | 2 | — |
+| 2 | Создать типы (task.ts, navigation.ts) | US-001 | 1 | #1 |
+| 3 | Создать TaskItem component | US-002 | 3 | #2 |
+| 4 | Создать EmptyState component | US-002 | 2 | — |
+| 5 | Создать TaskForm с валидацией | US-001 | 4 | #2 |
+| 6 | Создать CreateTaskScreen | US-001 | 2 | #5 |
+| 7 | Создать MainScreen с FlatList | US-002 | 4 | #3, #4 |
+| 8 | Реализовать TaskContext + useReducer | US-001 | 3 | #2 |
+| 9 | Реализовать storage CRUD | US-001 | 3 | #2 |
+| 10 | Написать unit-тесты (storage) | US-001 | 2 | #9 |
+| 11 | Написать unit-тесты (formatters) | US-002 | 2 | — |
+| 12 | Написать интеграционные тесты | US-001 | 3 | #8, #9 |
+| 13 | Обновить документацию | All | 1 | — |
+| 14 | Ручное тестирование + фиксы | All | 2 | All |
+| **Итого** | | | **34 часа** | |
+
+**Sprint Capacity:** 42 часа
+**Sprint Commitment:** 34 часа (81% загрузки — комфортно)
+**Buffer:** 8 часов (19%)
+
+### Sprint Goal (утверждён):
+> ✅ Пользователь может открыть приложение, увидеть пустой список и создать первую задачу
+
+### Definition of Done для спринта:
+- [ ] US-001 и US-002 реализованы
+- [ ] Тесты проходят (Jest)
+- [ ] Работает на iOS и Android эмуляторе
+- [ ] Code Review проведён
+- [ ] Demo проведено
+
+---
+
+## Retro Template (для конца спринта)
+
+### Что прошло хорошо?
+- 
+- 
+
+### Что можно улучшить?
+- 
+- 
+
+### Action Items:
+- 
+- 
+
+---
+
+## Риски спринта
+
+| Риск | Вероятность | Влияние | Mitigation |
+|------|------------|---------|------------|
+| Expo setup займёт больше времени | Средняя | Низкая | Buffer 2h в плану |
+| AsyncStorage будет работать медленно | Низкая | Средняя | Monitor, при проблемах → SQLite |
+| Тесты на React Native сложные | Средняя | Средняя | Готовые шаблоны из документации |
+</pre></body></html>

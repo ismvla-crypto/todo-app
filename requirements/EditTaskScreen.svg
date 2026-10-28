@@ -1,0 +1,103 @@
+
+<svg width="375" height="812" viewBox="0 0 375 812" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="375" height="812" fill="#FFFFFF"/>
+
+  <!-- Status Bar -->
+  <rect width="375" height="24" fill="#FFFFFF"/>
+  <text x="20" y="16" font-family="Arial" font-size="12" fill="#000000">12:00</text>
+
+  <!-- Header -->
+  <text x="20" y="65" font-family="Arial" font-weight="bold" font-size="24" fill="#333333">Редактирование</text>
+  
+  <!-- Cancel Button (X) -->
+  <line x1="330" y1="55" x2="350" y2="75" stroke="#555555" stroke-width="2" stroke-linecap="round"/>
+  <line x1="350" y1="55" x2="330" y2="75" stroke="#555555" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Form Container -->
+  <rect x="20" y="100" width="335" height="610" rx="0" fill="#FFFFFF"/>
+
+  <!-- Title Field (Pre-filled) -->
+  <text x="20" y="125" font-family="Arial" font-size="14" font-weight="bold" fill="#333333">Название *</text>
+  <rect x="20" y="135" width="335" height="48" rx="8" fill="#F5F5F5" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="32" y="164" font-family="Arial" font-size="16" fill="#333333">Купить продукты</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="190" x2="355" y2="190" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Description Field (Pre-filled) -->
+  <text x="20" y="220" font-family="Arial" font-size="14" font-weight="bold" fill="#333333">Описание</text>
+  <text x="20" y="236" font-family="Arial" font-size="12" fill="#999999">(необязательно)</text>
+  <rect x="20" y="245" width="335" height="80" rx="8" fill="#F5F5F5" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="32" y="268" font-family="Arial" font-size="16" fill="#333333">Молоко, хлеб, масло</text>
+  <text x="32" y="288" font-family="Arial" font-size="16" fill="#333333">Овощи и фрукты</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="340" x2="355" y2="340" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Priority Mode Toggle (Quadrant Mode) -->
+  <text x="20" y="370" font-family="Arial" font-size="14" font-weight="bold" fill="#333333">Приоритет:</text>
+  
+  <!-- Toggle Button Group -->
+  <rect x="20" y="380" width="160" height="36" rx="8" fill="#F5F5F5"/>
+  <text x="100" y="402" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#555555">📈 Классический</text>
+  
+  <rect x="185" y="380" width="170" height="36" rx="8" fill="#2196F3"/>
+  <text x="270" y="402" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">🔲 Матрица</text>
+
+  <!-- Quadrant Selector -->
+  <text x="20" y="445" font-family="Arial" font-size="14" font-weight="bold" fill="#333333">Квадрант (активный)</text>
+  
+  <!-- Quadrant Grid 2x2 -->
+  <!-- Q1: Red (Inactive) -->
+  <rect x="20" y="460" width="150" height="70" rx="8" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="95" y="495" text-anchor="middle" font-family="Arial" font-size="24">🔥</text>
+  <text x="95" y="515" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Сделай первым</text>
+  
+  <!-- Q2: Blue (Active) -->
+  <rect x="185" y="460" width="165" height="70" rx="8" fill="#E3F2FD" stroke="#2196F3" stroke-width="2"/>
+  <text x="267" y="495" text-anchor="middle" font-family="Arial" font-size="24">📅</text>
+  <text x="267" y="515" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#2196F3">Назначь план</text>
+  
+  <!-- Q3: Orange (Inactive) -->
+  <rect x="20" y="540" width="150" height="70" rx="8" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="95" y="575" text-anchor="middle" font-family="Arial" font-size="24">🤝</text>
+  <text x="95" y="595" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Поручить</text>
+  
+  <!-- Q4: Gray (Inactive - UPDATED) -->
+  <rect x="185" y="540" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="267" y="575" text-anchor="middle" font-family="Arial" font-size="24">⏳</text>
+  <text x="267" y="595" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Отложить</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="630" x2="355" y2="630" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Category Field (Pre-filled) -->
+  <text x="20" y="660" font-family="Arial" font-size="14" font-weight="bold" fill="#333333">Категория</text>
+  
+  <!-- Category Chips -->
+  <rect x="20" y="675" width="80" height="32" rx="16" fill="#F0F0F0"/>
+  <text x="60" y="695" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Работа</text>
+  
+  <rect x="110" y="675" width="80" height="32" rx="16" fill="#2196F3"/>
+  <text x="150" y="695" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#FFFFFF">Личное</text>
+  
+  <rect x="200" y="675" width="80" height="32" rx="16" fill="#F0F0F0"/>
+  <text x="240" y="695" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Покупки</text>
+  
+  <rect x="290" y="675" width="85" height="32" rx="16" fill="#F0F0F0"/>
+  <text x="332" y="695" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Здоровье</text>
+
+  <rect x="20" y="717" width="80" height="32" rx="16" fill="#F0F0F0"/>
+  <text x="60" y="737" text-anchor="middle" font-family="Arial" font-size="13" fill="#555555">Другое</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="770" x2="355" y2="770" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Buttons -->
+  <rect x="20" y="785" width="160" height="44" rx="8" fill="#FFFFFF" stroke="#2196F3" stroke-width="1.5"/>
+  <text x="100" y="811" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#2196F3">Отмена</text>
+  
+  <rect x="195" y="785" width="160" height="44" rx="8" fill="#2196F3"/>
+  <text x="275" y="811" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#FFFFFF">Сохранить</text>
+</svg>
