@@ -10,7 +10,13 @@
     "web": "expo start --web",
     "test": "jest",
     "test:watch": "jest --watch",
-    "lint": "eslint ."
+    "test:coverage": "jest --coverage",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "ci": "npm run type-check && npm run lint && npm test -- --coverage",
+    "prebuild": "expo prebuild",
+    "run:android": "expo run:android --variant release",
+    "run:ios": "expo run:ios --configuration Release"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.0.0",
@@ -37,6 +43,8 @@
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "jest": "^29.7.0",
     "typescript": "^5.3.0"
   },
