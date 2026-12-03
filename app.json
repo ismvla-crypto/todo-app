@@ -16,14 +16,16 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.todo.mobile"
+      "bundleIdentifier": "com.todo.mobile",
+      "buildNumber": "NaN"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#2196F3"
       },
-      "package": "com.todo.mobile"
+      "package": "com.todo.mobile",
+      "versionCode": null
     },
     "web": {
       "favicon": "./assets/favicon.png"
