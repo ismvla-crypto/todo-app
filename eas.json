@@ -31,8 +31,7 @@
     "production-ios": {
       "extends": "production",
       "ios": {
-        "bundleIdentifier": "com.todoapp.mobile",
-        "scheme": "TodoApp"
+        "autoIncrement": true
       }
     }
   },
