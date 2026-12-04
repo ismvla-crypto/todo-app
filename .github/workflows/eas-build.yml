@@ -17,7 +17,7 @@ jobs:
           cache: npm
       - run: npm install -g eas-cli
       - run: npm ci
-      - run: eas login --token ${{ secrets.EAS_ACCESS_TOKEN }}
       - run: eas build --platform android --profile preview --non-interactive --no-wait
         env:
           EAS_NO_VCS: 1
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
