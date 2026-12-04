@@ -17,9 +17,6 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      },
-      "environment": {
-        "npmArgs": "--force"
       }
     },
     "production": {
