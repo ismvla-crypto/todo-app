@@ -1,85 +1,23 @@
-name: EAS Build & Release
+name: EAS Build
 
 on:
   push:
     tags:
-      - 'v*'
+      - v*
 
 jobs:
   build-android:
-    name: Android - EAS Build
+    name: Android Build
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install EAS CLI
-        run: npm install -g eas-cli
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Login to EAS
-        run: eas login --token ${{ secrets.EAS_ACCESS_TOKEN }}
-        env:
-          EAS_ACCESS_TOKEN: ${{ secrets.EAS_ACCESS_TOKEN }}
-
-      - name: Build Android with EAS
-        run: eas build --platform android --profile preview --non-interactive --no-wait
+          node-version: 20
+          cache: npm
+      - run: npm install -g eas-cli
+      - run: npm ci
+      - run: eas login --token ${{ secrets.EAS_ACCESS_TOKEN }}
+      - run: eas build --platform android --profile preview --non-interactive --no-wait
         env:
           EAS_NO_VCS: 1
-
-  build-ios:
-    name: iOS - EAS Build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install EAS CLI
-        run: npm install -g eas-cli
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Login to EAS
-        run: eas login --token ${{ secrets.EAS_ACCESS_TOKEN }}
-        env:
-          EAS_ACCESS_TOKEN: ${{ secrets.EAS_ACCESS_TOKEN }}
-
-      - name: Build iOS with EAS
-        run: eas build --platform ios --profile preview --non-interactive --no-wait
-        env:
-          EAS_NO_VCS: 1
-
-  release:
-    name: Create GitHub Release
-    runs-on: ubuntu-latest
-    needs: [build-android, build-ios]
-    if: always()
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: true
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
