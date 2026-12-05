@@ -1,14 +1,15 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system';
 import { Task, CreateTaskDto, UpdateTaskDto, Quadrant, Category, Priority } from '../types/task';
 
-const STORAGE_KEY = '@todo_tasks';
+const STORAGE_KEY = 'todo_tasks';
 
 // ========== CRUD операции ==========
 
 /** Получить все задачи */
 export const getTasks = async (): Promise<Task[]> => {
   try {
-    const data = await AsyncStorage.getItem(STORAGE_KEY);
+    const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+    const data = await FileSystem.readAsStringAsync(uri);
     return data ? JSON.parse(data) : [];
   } catch (error) {
     console.error('Ошибка при получении задач:', error);
@@ -40,7 +41,8 @@ export const createTask = async (taskDto: CreateTaskDto): Promise<Task> => {
   const existingTasks = await getTasks();
   const updatedTasks = [task, ...existingTasks];
 
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
+  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(updatedTasks));
   return task;
 };
 
@@ -60,7 +62,8 @@ export const updateTask = async (
     updatedAt: new Date().toISOString(),
   };
 
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(tasks));
   return tasks[index];
 };
 
@@ -71,7 +74,8 @@ export const deleteTask = async (id: string): Promise<boolean> => {
 
   if (filtered.length === tasks.length) return false;
 
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(filtered));
   return true;
 };
 
@@ -85,11 +89,13 @@ export const toggleTaskCompletion = async (id: string): Promise<Task | null> => 
   task.completed = !task.completed;
   task.updatedAt = new Date().toISOString();
 
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(tasks));
   return task;
 };
 
 /** Очистить все задачи */
 export const clearAllTasks = async (): Promise<void> => {
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify([]));
 };
