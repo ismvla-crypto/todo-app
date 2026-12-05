@@ -23,9 +23,6 @@
       "package": "com.todo.mobile",
       "versionCode": 1
     },
-    "web": {
-      "favicon": "./favicon.png"
-    },
     "extra": {
       "eas": {
         "projectId": "d4ce33c5-e087-4f45-8bc8-245a506062f3"

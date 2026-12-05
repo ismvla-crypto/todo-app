@@ -67,7 +67,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <TaskProvider>
-        <NavigationContainer theme={paperTheme}>
+        <NavigationContainer theme={paperTheme as any}>
           <StatusBar style="auto" />
           <Stack.Navigator
             screenOptions={{
@@ -76,7 +76,7 @@ export default function App() {
             }}
           >
             <Stack.Screen
-              name="Home"
+              name="Main"
               component={MainTabs}
               options={{ headerShown: false }}
             />

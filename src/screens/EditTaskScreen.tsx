@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Alert, Platform, View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/native';
-import { ActivityIndicator, Portal, Dialog, Button, HelperText } from 'react-native-paper';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { Portal, Dialog, Button, HelperText } from 'react-native-paper';
 import { TaskForm } from '../components/TaskForm';
 import { UpdateTaskDto, CreateTaskDto, PriorityMode } from '../types/task';
 import { useTasks } from '../context/TaskContext';
