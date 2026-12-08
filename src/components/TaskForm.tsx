@@ -101,26 +101,23 @@ export const TaskForm: React.FC<TaskFormProps> = ({
       {/* Переключатель режима приоритета */}
       <View style={styles.modeToggle}>
         <Text style={styles.label}>Приоритет:</Text>
-        <ToggleButton.Group
-          onValueChange={(mode) => handleModeToggle()}
-          value={priorityMode}
-          style={styles.toggleGroup}
-        >
-          <ToggleButton
-            icon="trending-up"
-            onPress={handleModeToggle}
-            style={priorityMode === 'classic' ? styles.toggleActive : styles.toggleInactive}
+        <View style={styles.toggleGroup}>
+          <ToggleButton.Group
+            onValueChange={handleModeToggle}
+            value={priorityMode}
           >
-            Классический
-          </ToggleButton>
-          <ToggleButton
-            icon="grid-large"
-            onPress={handleModeToggle}
-            style={priorityMode === 'quadrant' ? styles.toggleActive : styles.toggleInactive}
-          >
-            Матрица
-          </ToggleButton>
-        </ToggleButton.Group>
+            {React.createElement(ToggleButton, {
+              key: 'classic',
+              icon: 'trending-up',
+              onPress: handleModeToggle,
+            }, 'Классический')}
+            {React.createElement(ToggleButton, {
+              key: 'quadrant',
+              icon: 'grid-large',
+              onPress: handleModeToggle,
+            }, 'Матрица')}
+          </ToggleButton.Group>
+        </View>
       </View>
 
       {priorityMode === 'classic' && (
@@ -136,15 +133,17 @@ export const TaskForm: React.FC<TaskFormProps> = ({
                 ]}
                 onPress={() => setPriority(p.value)}
               >
-                <Text style={{ fontSize: 16 }}>{p.icon}</Text>
-                <Text
-                  style={[
-                    styles.priorityChipText,
-                    priority === p.value && styles.priorityChipTextActive,
-                  ]}
-                >
-                  {p.label}
-                </Text>
+                <View>
+                  <Text style={{ fontSize: 16 }}>{p.icon}</Text>
+                  <Text
+                    style={[
+                      styles.priorityChipText,
+                      priority === p.value && styles.priorityChipTextActive,
+                    ]}
+                  >
+                    {p.label}
+                  </Text>
+                </View>
               </TouchableOpacity>
             ))}
           </View>
@@ -175,14 +174,16 @@ export const TaskForm: React.FC<TaskFormProps> = ({
             ]}
             onPress={() => setCategory(c.value)}
           >
-            <Text
-              style={[
-                styles.categoryChipText,
-                category === c.value && styles.categoryChipTextActive,
-              ]}
-            >
-              {c.label}
-            </Text>
+            <View>
+              <Text
+                style={[
+                  styles.categoryChipText,
+                  category === c.value && styles.categoryChipTextActive,
+                ]}
+              >
+                {c.label}
+              </Text>
+            </View>
           </TouchableOpacity>
         ))}
       </View>

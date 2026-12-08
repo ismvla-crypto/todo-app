@@ -1,20 +1,17 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system';
 import * as storage from '../src/services/storage';
 import { Task } from '../src/types/task';
 
-// Mock AsyncStorage
-jest.mock('@react-native-async-storage/async-storage', () => ({
-  getItem: jest.fn(),
-  setItem: jest.fn(),
-  removeItem: jest.fn(),
-  multiGet: jest.fn(),
-  multiSet: jest.fn(),
-  multiDelete: jest.fn(),
+// Mock expo-file-system
+jest.mock('expo-file-system', () => ({
+  cacheDirectory: 'file:///mock-cache/',
+  readAsStringAsync: jest.fn(),
+  writeAsStringAsync: jest.fn(),
 }));
 
-describe('Storage Service - Integration Tests', () => {
-  const STORAGE_KEY = '@todo_tasks';
+const STORAGE_KEY = 'todo_tasks';
 
+describe('Storage Service - Integration Tests', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -22,7 +19,7 @@ describe('Storage Service - Integration Tests', () => {
   describe('CRUD Operations Flow', () => {
     it('should complete full CRUD cycle', async () => {
       // 1. Start with empty storage
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(null);
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(null);
 
       const initialTasks = await storage.getTasks();
       expect(initialTasks).toEqual([]);
@@ -41,8 +38,8 @@ describe('Storage Service - Integration Tests', () => {
       expect(newTask.completed).toBe(false);
       expect(typeof newTask.id).toBe('string');
 
-      // Verify setItem was called
-      expect(AsyncStorage.setItem).toHaveBeenCalled();
+      // Verify write was called
+      expect(FileSystem.writeAsStringAsync).toHaveBeenCalled();
 
       // 3. Read the task back
       const createdTask = {
@@ -50,7 +47,7 @@ describe('Storage Service - Integration Tests', () => {
         createdAt: newTask.createdAt,
         updatedAt: newTask.updatedAt,
       };
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
         JSON.stringify([createdTask])
       );
 
@@ -68,7 +65,7 @@ describe('Storage Service - Integration Tests', () => {
       expect(updatedTask?.completed).toBe(true);
 
       // 5. Toggle completion
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
         JSON.stringify([updatedTask!])
       );
       await storage.toggleTaskCompletion(newTask.id);
@@ -77,7 +74,7 @@ describe('Storage Service - Integration Tests', () => {
       expect(toggledTasks[0].completed).toBe(false);
 
       // 6. Delete the task
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
         JSON.stringify([toggledTasks[0]])
       );
       const deleted = await storage.deleteTask(newTask.id);
@@ -106,7 +103,7 @@ describe('Storage Service - Integration Tests', () => {
         },
       ];
 
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
         JSON.stringify(mockTasks)
       );
 
@@ -121,6 +118,9 @@ describe('Storage Service - Integration Tests', () => {
     });
 
     it('should handle non-existent task updates gracefully', async () => {
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
+        JSON.stringify([])
+      );
       const result = await storage.updateTask('non-existent-id', {
         title: 'Should fail',
       });
@@ -139,7 +139,7 @@ describe('Storage Service - Integration Tests', () => {
           createdAt: '2026-10-19T10:00:00Z',
         },
       ];
-      (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
         JSON.stringify(mockTasks)
       );
 

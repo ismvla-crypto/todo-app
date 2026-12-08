@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Alert, Platform, View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp } from '@react-navigation/native';
 import { Portal, Dialog, Button, HelperText } from 'react-native-paper';
 import { TaskForm } from '../components/TaskForm';
 import { UpdateTaskDto, CreateTaskDto, PriorityMode } from '../types/task';
@@ -14,9 +15,11 @@ type EditTaskScreenNavigationProp = StackNavigationProp<
   'EditTask'
 >;
 
+type EditTaskRouteProp = RouteProp<RootStackParamList, 'EditTask'>;
+
 export const EditTaskScreen: React.FC = () => {
   const navigation = useNavigation<EditTaskScreenNavigationProp>();
-  const route = useRoute<EditTaskScreenProps['route']>();
+  const route = useRoute<EditTaskRouteProp>();
   const taskId = route.params?.taskId;
 
   const { updateTask, loadTasks } = useTasks();

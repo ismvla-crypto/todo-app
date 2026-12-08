@@ -38,6 +38,10 @@ export const createTask = async (taskDto: CreateTaskDto): Promise<Task> => {
     updatedAt: new Date().toISOString(),
   };
 
+  if (taskDto.reminderDate) {
+    (task as any).reminderDate = new Date(taskDto.reminderDate);
+  }
+
   const existingTasks = await getTasks();
   const updatedTasks = [task, ...existingTasks];
 
@@ -56,11 +60,12 @@ export const updateTask = async (
 
   if (index === -1) return null;
 
+  const { reminderDate: _rd, ...safeUpdates } = updates;
   tasks[index] = {
     ...tasks[index],
-    ...updates,
+    ...safeUpdates,
     updatedAt: new Date().toISOString(),
-  };
+  } as Task;
 
   const uri = FileSystem.cacheDirectory + STORAGE_KEY;
   await FileSystem.writeAsStringAsync(uri, JSON.stringify(tasks));

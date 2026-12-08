@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { IconButton, MD3LightTheme as DefaultTheme, Portal } from 'react-native-paper';
+import { MD3LightTheme as DefaultTheme, Icon } from 'react-native-paper';
 import { TaskProvider } from './src/context/TaskContext';
 import { MainScreen } from './src/screens/MainScreen';
 import { CreateTaskScreen } from './src/screens/CreateTaskScreen';
@@ -18,6 +18,10 @@ const paperTheme = {
     ...DefaultTheme.colors,
     primary: '#2196F3',
     accent: '#FF9800',
+    card: '#ffffff',
+    text: '#000000',
+    border: '#dddddd',
+    notification: '#F44336',
   },
 };
 
@@ -44,8 +48,8 @@ const MainTabs: React.FC = () => {
         component={MainScreen}
         options={{
           title: 'Задачи',
-          tabBarIcon: ({ color, size }) => (
-            <IconButton icon="clipboard-list" size={24} iconColor={color} />
+          tabBarIcon: ({ color }) => (
+            <Icon source="clipboard-list" size={24} color={color} />
           ),
         }}
       />
@@ -54,8 +58,8 @@ const MainTabs: React.FC = () => {
         component={SettingsScreen}
         options={{
           title: 'Настройки',
-          tabBarIcon: ({ color, size }) => (
-            <IconButton icon="cog" size={24} iconColor={color} />
+          tabBarIcon: ({ color }) => (
+            <Icon source="cog" size={24} color={color} />
           ),
         }}
       />
@@ -67,7 +71,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <TaskProvider>
-        <NavigationContainer theme={paperTheme as any}>
+        <NavigationContainer theme={paperTheme}>
           <StatusBar style="auto" />
           <Stack.Navigator
             screenOptions={{
@@ -91,7 +95,6 @@ export default function App() {
               options={{ title: 'Редактирование' }}
             />
           </Stack.Navigator>
-          <Portal />
         </NavigationContainer>
       </TaskProvider>
     </SafeAreaProvider>
