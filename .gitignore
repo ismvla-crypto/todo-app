@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.cer
+
+# Metro
+.metro-health-check/
+
+# Tests
+coverage/
+
+# EAS
+.eas/
+
+# iOS
+ios/Pods/
+ios/*.xcodeproj/
+ios/*.xcodeproj/project.xcworkspace/
+ios/*.xcodeproj/xcshareddata/
+
+# Android
+android/build/
+android/app/build/
+android/.gradle/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Debug
+*.log

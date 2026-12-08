@@ -1,0 +1,234 @@
+{
+  "main": {
+    "id": "a3f3cd9538c9e64b",
+    "type": "split",
+    "children": [
+      {
+        "id": "ffc467914470d884",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "01abd8d62e5378aa",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "requirements/user-stories-bdd.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "user-stories-bdd"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "07a007f18ad97208",
+    "type": "split",
+    "children": [
+      {
+        "id": "51212d0ba5801cdc",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "053751d9afa46c51",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "d11261aca2224529",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "047e86e123f91b1f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "12220aa9cdd63b46",
+    "type": "split",
+    "children": [
+      {
+        "id": "1bc513c5a42c7481",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c7c5aff89f55825a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "requirements/user-stories-bdd.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки"
+            }
+          },
+          {
+            "id": "44f61b67ba307bcc",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "requirements/user-stories-bdd.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки"
+            }
+          },
+          {
+            "id": "58c070cc96dfcebf",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "307b692ed2fc0bcd",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Все свойства"
+            }
+          },
+          {
+            "id": "a5c495a07940bbfb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "requirements/user-stories-bdd.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "bases:Создать новую базу": false
+    }
+  },
+  "active": "01abd8d62e5378aa",
+  "lastOpenFiles": [
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/union/union-type.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/union/union-evaluated.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/union/union-create.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/undefined/undefined.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/intrinsic/uncapitalize.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/uint8array/uint8array.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/parser/static/types.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/parser/runtime/types.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/cjs/type/type/type.d.ts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/esm/type/readonly/readonly.d.mts",
+    "node_modules/@types/jest/node_modules/@sinclair/typebox/build/esm/type/readonly-optional/readonly-optional.d.mts",
+    "assets/splash.png",
+    "assets/favicon.png",
+    "assets/adaptive-icon.png",
+    "assets/icon.png",
+    "node_modules/@babel/preset-env/node_modules/babel-plugin-polyfill-corejs3/core-js-compat/README.md",
+    "node_modules/@babel/plugin-transform-dynamic-import/README.md",
+    "node_modules/@babel/plugin-transform-duplicate-named-capturing-groups-regex/README.md",
+    "node_modules/@babel/plugin-transform-block-scoped-functions/README.md",
+    "node_modules/@babel/plugin-syntax-import-assertions/README.md",
+    "node_modules/@babel/plugin-proposal-private-property-in-object/README.md",
+    "node_modules/@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly/README.md",
+    "node_modules/@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining/README.md",
+    "node_modules/@babel/plugin-bugfix-safari-rest-destructuring-rhs-array/README.md",
+    "node_modules/@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression/README.md",
+    "node_modules/@babel/plugin-bugfix-safari-class-field-initializer-scope/README.md",
+    "node_modules/@babel/plugin-bugfix-firefox-class-in-computed-class-key/README.md",
+    "node_modules/@babel/plugin-transform-dotall-regex/README.md",
+    "node_modules/@babel/plugin-transform-async-generator-functions/README.md",
+    "node_modules/@babel/plugin-transform-exponentiation-operator/README.md",
+    "node_modules/@babel/plugin-transform-class-properties/README.md",
+    "node_modules/@babel/plugin-transform-class-static-block/README.md",
+    "node_modules/@babel/plugin-transform-duplicate-keys/README.md",
+    "node_modules/@babel/plugin-transform-for-of/README.md",
+    "node_modules/@babel/plugin-transform-explicit-resource-management/README.md",
+    "node_modules/@babel/plugin-transform-json-strings/README.md",
+    "node_modules/@babel/plugin-transform-new-target/README.md",
+    "node_modules/@babel/plugin-transform-modules-umd/README.md",
+    "node_modules/@babel/plugin-transform-numeric-separator/README.md",
+    "node_modules/@babel/plugin-transform-logical-assignment-operators/README.md"
+  ]
+}
