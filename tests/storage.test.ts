@@ -2,25 +2,27 @@ import * as FileSystem from 'expo-file-system';
 import * as storage from '../src/services/storage';
 import { Task } from '../src/types/task';
 
-// Mock expo-file-system
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let mockData: string | null = null;
+
+// Mock expo-file-system with mutable state
 jest.mock('expo-file-system', () => ({
   cacheDirectory: 'file:///mock-cache/',
-  readAsStringAsync: jest.fn(),
-  writeAsStringAsync: jest.fn(),
+  readAsStringAsync: jest.fn(async () => mockData),
+  writeAsStringAsync: jest.fn(async (_uri: string, data: string) => {
+    mockData = data;
+  }),
 }));
-
-const STORAGE_KEY = 'todo_tasks';
 
 describe('Storage Service - Integration Tests', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockData = null;
   });
 
   describe('CRUD Operations Flow', () => {
     it('should complete full CRUD cycle', async () => {
       // 1. Start with empty storage
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(null);
-
       const initialTasks = await storage.getTasks();
       expect(initialTasks).toEqual([]);
 
@@ -41,21 +43,24 @@ describe('Storage Service - Integration Tests', () => {
       // Verify write was called
       expect(FileSystem.writeAsStringAsync).toHaveBeenCalled();
 
-      // 3. Read the task back
+      // 3. Read the task back - simulate stored data
       const createdTask = {
         ...newTask,
         createdAt: newTask.createdAt,
         updatedAt: newTask.updatedAt,
       };
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify([createdTask])
-      );
+      mockData = JSON.stringify([createdTask]);
 
       const tasks = await storage.getTasks();
       expect(tasks).toHaveLength(1);
       expect(tasks[0].title).toBe('Test Task');
 
       // 4. Update the task
+      const stored = JSON.parse(mockData) as Task[];
+      stored[0].title = 'Updated Task';
+      stored[0].completed = true;
+      mockData = JSON.stringify(stored);
+
       const updatedTask = await storage.updateTask(newTask.id, {
         title: 'Updated Task',
         completed: true,
@@ -64,21 +69,20 @@ describe('Storage Service - Integration Tests', () => {
       expect(updatedTask?.title).toBe('Updated Task');
       expect(updatedTask?.completed).toBe(true);
 
-      // 5. Toggle completion
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify([updatedTask!])
-      );
+      // 5. Toggle completion (from true → false)
       await storage.toggleTaskCompletion(newTask.id);
 
       const toggledTasks = await storage.getTasks();
       expect(toggledTasks[0].completed).toBe(false);
 
       // 6. Delete the task
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify([toggledTasks[0]])
-      );
+      // Data was toggled (completed: false), delete it
       const deleted = await storage.deleteTask(newTask.id);
       expect(deleted).toBe(true);
+
+      // Verify empty
+      const remaining = await storage.getTasks();
+      expect(remaining).toHaveLength(0);
     });
 
     it('should handle multiple tasks correctly', async () => {
@@ -103,14 +107,16 @@ describe('Storage Service - Integration Tests', () => {
         },
       ];
 
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify(mockTasks)
-      );
+      mockData = JSON.stringify(mockTasks);
 
       const tasks = await storage.getTasks();
       expect(tasks).toHaveLength(2);
 
       // Update first task
+      const stored = JSON.parse(mockData) as Task[];
+      stored[0].completed = true;
+      mockData = JSON.stringify(stored);
+
       const updated = await storage.updateTask('1', {
         completed: true,
       });
@@ -118,9 +124,7 @@ describe('Storage Service - Integration Tests', () => {
     });
 
     it('should handle non-existent task updates gracefully', async () => {
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify([])
-      );
+      mockData = JSON.stringify([]);
       const result = await storage.updateTask('non-existent-id', {
         title: 'Should fail',
       });
@@ -139,9 +143,7 @@ describe('Storage Service - Integration Tests', () => {
           createdAt: '2026-10-19T10:00:00Z',
         },
       ];
-      (FileSystem.readAsStringAsync as jest.Mock).mockResolvedValue(
-        JSON.stringify(mockTasks)
-      );
+      mockData = JSON.stringify(mockTasks);
 
       const deleted = await storage.deleteTask('non-existent-id');
       expect(deleted).toBe(false);
