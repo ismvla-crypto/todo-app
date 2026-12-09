@@ -1,0 +1,2 @@
+## GigaCode Added Memories
+- Проект Todo Mobile (Expo ~51, RN 0.74, TS 5.3). CI прошёл: tsc=0 ошибок, eslint=0 ошибок+24 warnings, jest=18/18 passed. Jest настроен на ts-jest (не jest-expo) в jest.config.js из-за Flow-бага в @react-native/js-polyfills. Хранение — expo-file-system (не AsyncStorage). Компоненты: TaskItem (Animated.Value требует eslint-disable react-hooks/refs), TaskForm, TaskContext (функции выше useEffect), SettingsScreen.

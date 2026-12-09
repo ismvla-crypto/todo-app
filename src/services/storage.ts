@@ -39,7 +39,7 @@ export const createTask = async (taskDto: CreateTaskDto): Promise<Task> => {
   };
 
   if (taskDto.reminderDate) {
-    (task as any).reminderDate = new Date(taskDto.reminderDate);
+    (task as unknown as Record<string, unknown>).reminderDate = new Date(taskDto.reminderDate);
   }
 
   const existingTasks = await getTasks();

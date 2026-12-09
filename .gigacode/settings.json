@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git pull *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(npm install)",
+      "Bash(npx *)",
+      "Bash(npm ls *)",
+      "Bash(npm test *)",
+      "Bash(dir *)",
+      "Bash(mkdir *)",
+      "Bash(npm run *)"
+    ]
+  },
+  "$version": 3
+}
