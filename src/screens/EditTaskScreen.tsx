@@ -27,15 +27,7 @@ export const EditTaskScreen: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showErrorDialog, setShowErrorDialog] = useState(false);
   const [priorityMode, setPriorityMode] = useState<PriorityMode>('quadrant');
-
-  // Загружаем задачу для редактирования
-  useEffect(() => {
-    if (!taskId) {
-      navigation.goBack();
-      return;
-    }
-    loadTask();
-  }, [taskId]);
+  const [initialData, setInitialData] = useState<Partial<CreateTaskDto>>({});
 
   const loadTask = async () => {
     try {
@@ -61,7 +53,15 @@ export const EditTaskScreen: React.FC = () => {
     }
   };
 
-  const [initialData, setInitialData] = useState<Partial<CreateTaskDto>>({});
+  // Загружаем задачу для редактирования
+  useEffect(() => {
+    if (!taskId) {
+      navigation.goBack();
+      return;
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadTask();
+  }, [taskId, loadTask, navigation]);
 
   const handleSubmit = useCallback(
     async (dto: CreateTaskDto) => {

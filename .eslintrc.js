@@ -29,6 +29,7 @@ module.exports = {
   ],
   env: {
     node: true,
-    'react-native/react-native': true,
+    browser: true,
+    jest: true,
   },
 };

@@ -35,7 +35,9 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   onEdit,
   onDelete,
 }) => {
+  /* eslint-disable react-hooks/refs */
   const slideAnim = useRef(new Animated.Value(0)).current;
+  /* eslint-enable react-hooks/refs */
   const quadrant = quadrantConfig[task.quadrant];
   const priority = priorityConfig[task.priority];
 

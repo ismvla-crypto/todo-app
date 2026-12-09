@@ -23,11 +23,6 @@ export const SettingsScreen: React.FC = () => {
   const [settings, setSettings] = useState<AppSettings>(defaultSettings);
   const [showSnack, setShowSnack] = useState(false);
 
-  // Загрузка настроек (заглушка для учебной версии)
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
   const loadSettings = async () => {
     // TODO: загрузка из AsyncStorage
     setSettings(defaultSettings);
@@ -37,6 +32,12 @@ export const SettingsScreen: React.FC = () => {
     // TODO: сохранение в AsyncStorage
     setShowSnack(true);
   };
+
+  // Загрузка настроек (заглушка для учебной версии)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadSettings();
+  }, []);
 
   return (
     <ScrollView style={styles.container}>

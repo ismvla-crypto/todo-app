@@ -104,11 +104,7 @@ const TaskContext = createContext<TaskContextType | undefined>(undefined);
 export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(taskReducer, initialState);
 
-  // Загрузка задач при инициализации
-  useEffect(() => {
-    loadTasks();
-  }, []);
-
+  // CRUD actions
   const loadTasks = async () => {
     dispatch({ type: 'LOAD_START' });
     try {
@@ -169,6 +165,11 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       return false;
     }
   };
+
+  // Загрузка задач при инициализации
+  useEffect(() => {
+    loadTasks();
+  }, []);
 
   const value: TaskContextType = {
     state,
