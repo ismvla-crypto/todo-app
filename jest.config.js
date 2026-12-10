@@ -1,9 +1,8 @@
 module.exports = {
   testEnvironment: 'node',
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', {
+    '^.+\\.(tsx?)$': ['ts-jest', {
       diagnostics: false,
-      isolatedModules: true,
     }],
   },
   testMatch: ['**/tests/**/*.test.ts'],
@@ -11,5 +10,8 @@ module.exports = {
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
     '!src/types/**',
+    '!src/screens/**/*.tsx',
+    '!src/components/**/*.tsx',
+    '!src/context/**/*.tsx',
   ],
 };
