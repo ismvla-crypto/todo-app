@@ -11,7 +11,7 @@ import {
   priorityToQuadrant,
   quadrantToPriority,
 } from '../src/utils/formatters';
-import { Task, Quadrant, Priority } from '../src/types/task';
+import { Task } from '../src/types/task';
 
 describe('Formatters', () => {
   describe('getTaskStats', () => {

@@ -7,7 +7,7 @@ import { Portal, Dialog, Button, HelperText } from 'react-native-paper';
 import { TaskForm } from '../components/TaskForm';
 import { UpdateTaskDto, CreateTaskDto, PriorityMode } from '../types/task';
 import { useTasks } from '../context/TaskContext';
-import { RootStackParamList, EditTaskScreenProps } from '../types/navigation';
+import { RootStackParamList } from '../types/navigation';
 import * as storage from '../services/storage';
 
 type EditTaskScreenNavigationProp = StackNavigationProp<
@@ -29,7 +29,7 @@ export const EditTaskScreen: React.FC = () => {
   const [priorityMode, setPriorityMode] = useState<PriorityMode>('quadrant');
   const [initialData, setInitialData] = useState<Partial<CreateTaskDto>>({});
 
-  const loadTask = async () => {
+  const loadTask = useCallback(async () => {
     try {
       const tasks = await storage.getTasks();
       const task = tasks.find((t) => t.id === taskId);
@@ -46,12 +46,13 @@ export const EditTaskScreen: React.FC = () => {
         category: task.category,
       });
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Ошибка загрузки задачи:', error);
       setShowErrorDialog(true);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [taskId, navigation]);
 
   // Загружаем задачу для редактирования
   useEffect(() => {

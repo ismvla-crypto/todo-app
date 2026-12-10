@@ -5,9 +5,7 @@ import {
   TextInput,
   ScrollView,
   StyleSheet,
-  Alert,
   TouchableOpacity,
-  Switch,
 } from 'react-native';
 import { Button, Divider, HelperText, ToggleButton } from 'react-native-paper';
 import { CreateTaskDto, Priority, Quadrant, Category, PriorityMode } from '../types/task';

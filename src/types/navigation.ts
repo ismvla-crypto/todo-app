@@ -1,5 +1,3 @@
-import { NavigatorScreenParams } from '@react-navigation/native';
-
 // Типы для навигации
 export type RootStackParamList = {
   Main: undefined;

@@ -124,6 +124,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       dispatch({ type: 'ADD_TASK', payload: task });
       return task;
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Ошибка при создании задачи:', error);
       return null;
     }
@@ -137,6 +138,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
       return task;
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Ошибка при обновлении задачи:', error);
       return null;
     }
@@ -149,6 +151,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         dispatch({ type: 'UPDATE_TASK', payload: task });
       }
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Ошибка при переключении задачи:', error);
     }
   };
@@ -161,6 +164,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
       return success;
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Ошибка при удалении задачи:', error);
       return false;
     }

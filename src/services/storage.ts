@@ -1,5 +1,5 @@
 import * as FileSystem from 'expo-file-system';
-import { Task, CreateTaskDto, UpdateTaskDto, Quadrant, Category, Priority } from '../types/task';
+import { Task, CreateTaskDto, UpdateTaskDto, Quadrant, Priority } from '../types/task';
 
 const STORAGE_KEY = 'todo_tasks';
 
@@ -12,6 +12,7 @@ export const getTasks = async (): Promise<Task[]> => {
     const data = await FileSystem.readAsStringAsync(uri);
     return data ? JSON.parse(data) : [];
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('Ошибка при получении задач:', error);
     return [];
   }
@@ -60,6 +61,7 @@ export const updateTask = async (
 
   if (index === -1) return null;
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { reminderDate: _rd, ...safeUpdates } = updates;
   tasks[index] = {
     ...tasks[index],

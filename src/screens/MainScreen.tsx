@@ -5,48 +5,13 @@ import {
   FlatList,
   StyleSheet,
   RefreshControl,
-  TouchableOpacity,
   Alert,
 } from 'react-native';
-import { FAB, Title, Chip, IconButton, Searchbar } from 'react-native-paper';
-import { Task, Quadrant, Priority, TaskFilter } from '../types/task';
+import { FAB, Title, Chip, Searchbar } from 'react-native-paper';
+import { Quadrant, TaskFilter } from '../types/task';
 import { TaskItem } from '../components/TaskItem';
 import { EmptyState } from './EmptyState';
 import { useTasks } from '../context/TaskContext';
-
-// Mock data for learning purposes
-const MOCK_TASKS: Task[] = [
-  {
-    id: '1',
-    title: 'Подготовить презентацию',
-    description: 'Для совещания завтра',
-    completed: false,
-    category: 'work',
-    priority: 'high',
-    quadrant: 'q1',
-    createdAt: '2026-10-19T10:00:00Z',
-  },
-  {
-    id: '2',
-    title: 'Изучить React Native',
-    description: 'Документация и примеры',
-    completed: false,
-    category: 'personal',
-    priority: 'medium',
-    quadrant: 'q2',
-    createdAt: '2026-10-19T11:00:00Z',
-  },
-  {
-    id: '3',
-    title: 'Сдать анализ крови',
-    description: 'Утром натощак',
-    completed: true,
-    category: 'health',
-    priority: 'low',
-    quadrant: 'q1',
-    createdAt: '2026-10-18T08:00:00Z',
-  },
-];
 
 const quadrantColors: Record<Quadrant, string> = {
   q1: '#D32F2F',
@@ -63,7 +28,7 @@ const quadrantLabels: Record<Quadrant, string> = {
 };
 
 export const MainScreen: React.FC = () => {
-  const { state, toggleTask, deleteTask, setFilter, setSort, setSearch } = useTasks();
+  const { state, toggleTask, deleteTask, setFilter, setSearch } = useTasks();
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = useCallback(() => {
@@ -86,11 +51,8 @@ export const MainScreen: React.FC = () => {
     .sort((a, b) => {
       // Приоритет сортировки: сначала по режиму приоритета
       // В режиме quadrant — сортируем по квадрантам (Q1 > Q2 > Q3 > Q4)
-      // В режиме classic — сортируем по priority (high > medium > low)
       const quadrantOrder: Record<Quadrant, number> = { q1: 0, q2: 1, q3: 2, q4: 3 };
-      const priorityOrder: Record<Priority, number> = { high: 0, medium: 1, low: 2 };
 
-      // Квадранты имеют больший приоритет в сортировке
       const quadDiff = quadrantOrder[a.quadrant] - quadrantOrder[b.quadrant];
       if (quadDiff !== 0) return quadDiff;
 

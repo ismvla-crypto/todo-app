@@ -6,17 +6,16 @@ import {
   Caption,
   Divider,
   Snackbar,
-  Icon,
   Chip,
 } from 'react-native-paper';
-import { AppSettings, Priority, PriorityMode, Category } from '../types/task';
+import { AppSettings, type PriorityMode } from '../types/task';
 
 const defaultSettings: AppSettings = {
   darkMode: false,
   notificationsEnabled: true,
   defaultCategory: 'personal',
   defaultPriority: 'medium',
-  priorityMode: 'quadrant',
+  priorityMode: 'quadrant' as PriorityMode,
 };
 
 export const SettingsScreen: React.FC = () => {
