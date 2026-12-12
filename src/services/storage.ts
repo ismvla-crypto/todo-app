@@ -1,15 +1,58 @@
-import * as FileSystem from 'expo-file-system';
 import { Task, CreateTaskDto, UpdateTaskDto, Quadrant, Priority } from '../types/task';
 
 const STORAGE_KEY = 'todo_tasks';
+
+// ========== Helpers ==========
+
+/** Lazy load expo-file-system with safe access */
+function getFileSystem(): unknown {
+  try {
+    return require('expo-file-system');
+  } catch {
+    return null;
+  }
+}
+
+/** Safe cache directory getter */
+function getCacheDirectory(): string | null {
+  const fs = getFileSystem();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const anyFs = fs as any;
+  return anyFs != null && anyFs.cacheDirectory != null ? anyFs.cacheDirectory : null;
+}
+
+/** Safe write to storage */
+async function safeWrite(data: string): Promise<boolean> {
+  const cacheDir = getCacheDirectory();
+  if (cacheDir == null) {
+    return false;
+  }
+  try {
+    const FileSystem = getFileSystem();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const anyFs = FileSystem as any;
+    const uri = cacheDir + STORAGE_KEY;
+    await anyFs.writeAsStringAsync(uri, data);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // ========== CRUD операции ==========
 
 /** Получить все задачи */
 export const getTasks = async (): Promise<Task[]> => {
+  const cacheDir = getCacheDirectory();
+  if (cacheDir == null) {
+    return [];
+  }
   try {
-    const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-    const data = await FileSystem.readAsStringAsync(uri);
+    const FileSystem = getFileSystem();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const anyFs = FileSystem as any;
+    const uri = cacheDir + STORAGE_KEY;
+    const data = await anyFs.readAsStringAsync(uri);
     return data ? JSON.parse(data) : [];
   } catch (error) {
     // eslint-disable-next-line no-console
@@ -46,8 +89,7 @@ export const createTask = async (taskDto: CreateTaskDto): Promise<Task> => {
   const existingTasks = await getTasks();
   const updatedTasks = [task, ...existingTasks];
 
-  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify(updatedTasks));
+  await safeWrite(JSON.stringify(updatedTasks));
   return task;
 };
 
@@ -69,8 +111,7 @@ export const updateTask = async (
     updatedAt: new Date().toISOString(),
   } as Task;
 
-  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify(tasks));
+  await safeWrite(JSON.stringify(tasks));
   return tasks[index];
 };
 
@@ -81,8 +122,7 @@ export const deleteTask = async (id: string): Promise<boolean> => {
 
   if (filtered.length === tasks.length) return false;
 
-  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify(filtered));
+  await safeWrite(JSON.stringify(filtered));
   return true;
 };
 
@@ -96,13 +136,11 @@ export const toggleTaskCompletion = async (id: string): Promise<Task | null> => 
   task.completed = !task.completed;
   task.updatedAt = new Date().toISOString();
 
-  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify(tasks));
+  await safeWrite(JSON.stringify(tasks));
   return task;
 };
 
 /** Очистить все задачи */
 export const clearAllTasks = async (): Promise<void> => {
-  const uri = FileSystem.cacheDirectory + STORAGE_KEY;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify([]));
+  await safeWrite(JSON.stringify([]));
 };
