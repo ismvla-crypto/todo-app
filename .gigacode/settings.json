@@ -18,7 +18,11 @@
       "Bash(timeout *)",
       "Bash(curl *)",
       "Bash(select-string *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(adb *)",
+      "Bash(select-object *)",
+      "Bash(\"c:\\users\\admin\\appdata\\local\\android\\sdk\\platform-tools\\adb.exe\" *)",
+      "Bash(get-childitem *)"
     ]
   },
   "$version": 3
