@@ -36,6 +36,9 @@ export const MainScreen: React.FC = () => {
     setTimeout(() => setRefreshing(false), 1000);
   }, []);
 
+  const activeCount = state.tasks.filter((t) => !t.completed).length;
+  const completedCount = state.tasks.filter((t) => t.completed).length;
+
   const filteredTasks = state.tasks
     .filter((task) => {
       if (state.filter === 'active') return !task.completed;
@@ -81,7 +84,7 @@ export const MainScreen: React.FC = () => {
             onPress={() => setFilter(f)}
             style={styles.filterChip}
           >
-            {f === 'all' ? 'Все' : f === 'active' ? 'Активные' : 'Выполненные'}
+            {f === 'all' ? 'Все' : f === 'active' ? 'Активные' : 'Выполненные'} ({f === 'all' ? state.tasks.length : f === 'active' ? activeCount : completedCount})
           </Chip>
         ))}
       </View>
