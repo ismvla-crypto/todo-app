@@ -11,7 +11,6 @@ import { CreateTaskScreen } from './src/screens/CreateTaskScreen';
 import { EditTaskScreen } from './src/screens/EditTaskScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { RootStackParamList } from './src/types/navigation';
-import { AppRegistry } from 'react-native';
 
 const paperTheme = {
   ...DefaultTheme,
@@ -101,6 +100,3 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
-
-// Регистрация компонента для Expo
-AppRegistry.registerComponent('main', () => App);
