@@ -6,6 +6,7 @@ import {
   StyleSheet,
   RefreshControl,
   Alert,
+  ScrollView,
 } from 'react-native';
 import { FAB, Title, Chip, Searchbar } from 'react-native-paper';
 import { Quadrant, TaskFilter } from '../types/task';
@@ -90,23 +91,25 @@ export const MainScreen: React.FC = () => {
       </View>
 
       {/* Фильтры по квадрантам */}
-      <View style={styles.quadrantFilterRow}>
-        {(['q1', 'q2', 'q3', 'q4'] as Quadrant[]).map((q) => (
-          <Chip
-            key={q}
-            selected={false}
-            onPress={() => {}}
-            style={[
-              styles.quadrantFilterChip,
-              { backgroundColor: quadrantColors[q] + '20' },
-            ]}
-          >
-            <Text style={{ fontSize: 10, color: quadrantColors[q] }}>
-              {quadrantLabels[q]}
-            </Text>
-          </Chip>
-        ))}
-      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.quadrantScroll}>
+        <View style={styles.quadrantFilterRow}>
+          {(['q1', 'q2', 'q3', 'q4'] as Quadrant[]).map((q) => (
+            <Chip
+              key={q}
+              selected={false}
+              onPress={() => {}}
+              style={[
+                styles.quadrantFilterChip,
+                { backgroundColor: quadrantColors[q] + '20' },
+              ]}
+            >
+              <Text style={{ fontSize: 10, color: quadrantColors[q] }}>
+                {quadrantLabels[q]}
+              </Text>
+            </Chip>
+          ))}
+        </View>
+      </ScrollView>
 
       {/* Список задач */}
       {filteredTasks.length > 0 ? (
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 8,
+    marginBottom: 16,
   },
   badgeRow: {
     flexDirection: 'row',
@@ -192,6 +195,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     gap: 4,
+    flexGrow: 0,
+  },
+  quadrantScroll: {
+    maxHeight: 32,
   },
   quadrantFilterChip: {
     marginRight: 0,
